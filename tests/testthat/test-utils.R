@@ -84,5 +84,42 @@ test_that("http_error_hint only mentions the size limit for data requests", {
   expect_match(http_error_hint(500, data_request = TRUE), "result-size")
   expect_no_match(http_error_hint(500, data_request = FALSE), "100,000")
   expect_match(http_error_hint(500, data_request = FALSE), "non-existent")
-  expect_identical(http_error_hint(404), "HTTP error 404")
+  expect_null(http_error_hint(404))
+})
+
+test_that("abort_api_error keeps the status line and the hint as separate bullets", {
+  req <- httr2::request("https://example.invalid/agregados/1/variaveis/1")
+  cnd <- httr2::with_mocked_responses(
+    function(req) httr2::response(status_code = 500),
+    rlang::catch_cnd(
+      tryCatch(
+        httr2::req_perform(req),
+        error = function(e) {
+          abort_api_error(e, "https://example.invalid/x", hint = function(status) {
+            http_error_hint(status, data_request = TRUE)
+          })
+        }
+      ),
+      "error"
+    )
+  )
+  msg <- cli::ansi_strip(conditionMessage(cnd))
+  expect_match(msg, "Failed to access the IBGE API\\.")
+  # status line ends its own line; the hint starts on the next bullet
+  expect_match(msg, "HTTP 500 Internal Server Error\\.\n")
+  expect_match(msg, "result-size limit")
+  expect_match(msg, "URL: <?https://example.invalid/x")
+
+  # non-HTTP failures keep every line of the original message
+  cnd2 <- rlang::catch_cnd(
+    abort_api_error(
+      simpleError("Failed to perform HTTP request.\nCaused by error: Could not resolve host {x}"),
+      "https://example.invalid/y", api = "IBGE Metadata API"
+    ),
+    "error"
+  )
+  msg2 <- cli::ansi_strip(conditionMessage(cnd2))
+  expect_match(msg2, "Failed to access the IBGE Metadata API\\.")
+  expect_match(msg2, "Failed to perform HTTP request\\.\n")
+  expect_match(msg2, "Could not resolve host \\{x\\}", fixed = FALSE)
 })

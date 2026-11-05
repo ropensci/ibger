@@ -1,3 +1,11 @@
+# ibger 0.2.2
+
+* The error raised when the API answers with an HTTP error now keeps the
+  status line and the hint as separate bullets. Previously httr2's message
+  was passed to cli as a single bullet and reflowed into one paragraph
+  ("✖ HTTP 500 Internal Server Error. ℹ The API returned error 500 ...").
+  Non-HTTP failures (no connection, timeout) are shown one line per bullet.
+
 # ibger 0.2.1
 
 * The package was peer-reviewed and accepted by rOpenSci

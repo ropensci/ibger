@@ -42,11 +42,9 @@ ibge_request <- function(..., query = list(), .label = "data",
   resp <- tryCatch(
     httr2::req_perform(req),
     error = function(e) {
-      cli::cli_abort(c(
-        "Failed to access the IBGE API.",
-        "x" = conditionMessage(e),
-        "i" = "URL: {.url {url}}"
-      ), call = NULL)
+      abort_api_error(e, url, api = "IBGE API", hint = function(status) {
+        http_error_hint(status, .data_request)
+      })
     }
   )
 
@@ -57,15 +55,52 @@ ibge_request <- function(..., query = list(), .label = "data",
   result
 }
 
+#' Abort with a structured message for a failed API request
+#'
+#' For HTTP errors raised by httr2 the status line and the hint become
+#' separate bullets; passing `conditionMessage(e)` as a single bullet
+#' would let cli reflow httr2's own bullets into one paragraph. Other
+#' failures (no connection, timeout, ...) keep their message, one line
+#' per bullet.
+#'
+#' @param e The condition caught from `httr2::req_perform()`.
+#' @param url Request URL, shown in the last bullet.
+#' @param api Human-readable API name.
+#' @param hint Function of the HTTP status returning a hint string, or
+#'   `NULL` for no hint.
+#' @noRd
+abort_api_error <- function(e, url, api = "IBGE API", hint = NULL) {
+  if (inherits(e, "httr2_http")) {
+    status <- httr2::resp_status(e$resp)
+    desc <- httr2::resp_status_desc(e$resp)
+    bullets <- c("x" = "HTTP {status} {desc}.")
+    hint_text <- if (!is.null(hint)) hint(status)
+    if (!is.null(hint_text)) {
+      bullets <- c(bullets, "i" = "{hint_text}")
+    }
+  } else {
+    lines <- strsplit(conditionMessage(e), "\n", fixed = TRUE)[[1]]
+    lines <- gsub("\\}", "}}", gsub("\\{", "{{", lines))
+    bullets <- rlang::set_names(lines, c("x", rep(" ", length(lines) - 1)))
+  }
+
+  cli::cli_abort(c(
+    "Failed to access the {api}.",
+    bullets,
+    "i" = "URL: {.url {url}}"
+  ), call = NULL)
+}
+
 #' Explain an HTTP error status from the IBGE API
 #'
 #' The API answers 500 both to oversized data queries and to requests with
 #' parameters it cannot parse (a non-existent aggregate id, an unknown
 #' periodicity code, ...). The size-limit hint is only relevant for the
-#' data endpoint.
+#' data endpoint. Returns `NULL` for other statuses, which need no hint
+#' beyond the status line.
 #' @noRd
 http_error_hint <- function(status, data_request = FALSE) {
-  if (status != 500) return(paste0("HTTP error ", status))
+  if (status != 500) return(NULL)
 
   if (data_request) {
     paste0(

@@ -28,19 +28,12 @@ ibge_metadados_request <- function(..., .label = "data") {
 
   req <- httr2::req_error(
     req,
-    is_error = function(resp) httr2::resp_status(resp) >= 400,
-    body = function(resp) paste0("HTTP error ", httr2::resp_status(resp))
+    is_error = function(resp) httr2::resp_status(resp) >= 400
   )
 
   resp <- tryCatch(
     httr2::req_perform(req),
-    error = function(e) {
-      cli::cli_abort(c(
-        "Failed to access the IBGE Metadata API.",
-        "x" = conditionMessage(e),
-        "i" = "URL: {.url {url}}"
-      ), call = NULL)
-    }
+    error = function(e) abort_api_error(e, url, api = "IBGE Metadata API")
   )
 
   result <- httr2::resp_body_json(resp, simplifyVector = FALSE)
