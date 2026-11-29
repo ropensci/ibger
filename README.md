@@ -5,7 +5,7 @@
 ![CRAN_Status_Badge](https://www.r-pkg.org/badges/version/ibger)  
 ![CRAN Downloads](https://cranlogs.r-pkg.org/badges/grand-total/ibger)
   ![License](https://img.shields.io/badge/license-MIT-darkviolet.svg) 
-![](https://img.shields.io/badge/devel%20version-0.2.1-blue.svg)
+![](https://img.shields.io/badge/devel%20version-0.2.2-blue.svg)
 [![R-CMD-check](https://github.com/ropensci/ibger/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ropensci/ibger/actions/workflows/R-CMD-check.yaml)
 [![Codecov test coverage](https://codecov.io/gh/ropensci/ibger/graph/badge.svg)](https://app.codecov.io/gh/ropensci/ibger)
 [![Status at rOpenSci Software Peer Review](https://badges.ropensci.org/787_status.svg)](https://github.com/ropensci/software-review/issues/787)

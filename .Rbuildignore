@@ -26,3 +26,4 @@
 ^DESIGN\.md$
 ^vignettes/.*\.Rmd\.orig$
 ^vignettes/precompile\.R$
+^\.blog-draft$
