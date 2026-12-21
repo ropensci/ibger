@@ -42,7 +42,7 @@ responsible for Brazil's official statistics, conducting the national
 demographic census and dozens of recurring demographic, economic, social
 and agricultural surveys. Their results are disseminated as *aggregate
 tables* through SIDRA (*Sistema IBGE de Recuperação Automática*) and
-exposed programmatically by the IBGE Aggregates API [@ibgeapi] — at the
+exposed programmatically by the IBGE Aggregates API [@ibgeapi] – at the
 time of writing, 9,278 tables from 70 surveys.
 
 `ibger` is an R [@rcore] package that provides a complete,
@@ -50,8 +50,8 @@ tidyverse-friendly [@tidyverse] interface to that API. Users can
 discover tables (`ibge_aggregates()`), inspect their variables,
 classifications and categories (`ibge_metadata()`), list available
 periods and localities, and retrieve data (`ibge_variables()`) for any
-combination of variables, periods, geographic levels — from the whole
-country down to its 5,570 municipalities — and classification
+combination of variables, periods, geographic levels—from the whole
+country down to its 5,570 municipalities—and classification
 categories. Every function returns a tidy tibble in long format, ready
 for analysis with standard tidyverse workflows. The package also covers
 the IBGE Metadata API (survey catalog and methodological documentation)
@@ -65,17 +65,17 @@ IBGE data underpin quantitative research about Brazil. The Demographic
 Census, conducted since 1872 and most recently in 2022, is the
 country's fundamental source of population counts and the sampling
 frame for household surveys; the IPCA consumer price index is the
-official inflation measure targeted by the Central Bank of Brazil;
-municipal GDP, the PNAD Contínua labor-force survey and the municipal
+official inflation measure targeted by the Central Bank of Brazil; and
+municipal GDP, the PNAD Contínua labor-force survey, and the municipal
 agricultural surveys (PAM, PPM) anchor studies in economics, demography,
-public health, agriculture and regional planning. SIDRA is the
+public health, agriculture, and regional planning. SIDRA is the
 canonical channel through which these aggregates reach the public, and
 reproducible research requires scripted, validated access to it rather
 than manual downloads from the website. `ibger` grew out of the
 production needs of Pernambuco's Strategic Monitoring Data Science
 Team, which builds R-based data solutions for monitoring state public
 policies [@medeiros2025], and is aimed at researchers, statistical
-agencies, journalists and analysts who need reliable, reproducible
+agencies, journalists, and analysts who need reliable, reproducible
 pipelines over Brazilian official statistics.
 
 # State of the field
@@ -86,7 +86,7 @@ constraints: a 20,000-value limit per request with no built-in
 work-around, metadata discovery via HTML scraping, no pre-flight
 validation, and positional string-coded parameters. `ibger` targets the
 modern Aggregates API v3, whose structured JSON metadata endpoints make
-a fundamentally different design possible (validation, size estimation
+a fundamentally different design possible (validation, size estimation,
 and automatic chunking, described below).
 
 `ibger` also complements a growing ecosystem of R packages for
@@ -105,12 +105,12 @@ legacy API.
 Three design decisions distinguish `ibger`. First, queries are
 **validated before any request is sent**: parameters are checked
 against cached table metadata, and invalid variables, periods,
-localities or categories produce immediate, informative errors listing
+localities, or categories produce immediate, informative errors listing
 the allowed values. Second, results are **transparently chunked**: the
 Aggregates API rejects large requests (empirically, above roughly
 50,000 values, although the documented limit is 100,000), so `ibger`
-estimates the result size in advance — variables × periods ×
-localities × categories — and automatically splits oversized queries
+estimates the result size in advance—variables × periods ×
+localities × categories—and automatically splits oversized queries
 into multiple requests, by periods and then by localities, combining
 them into a single tibble. A full extraction of table 1612 (municipal
 crop production: 8 variables × 6 years × 5,570 municipalities, about
@@ -129,7 +129,7 @@ fixtures, so its behaviour is verified offline.
 ## Example: mapping the 2022 Demographic Census
 
 The 2022 Census resident population of all 5,570 Brazilian
-municipalities (table 4709) is retrieved with a single call and joined
+municipalities (IBGE table 4709) is retrieved with a single call and joined
 to the official municipal geometries from `geobr` for mapping with
 `ggplot2` [@ggplot2]:
 
@@ -171,9 +171,9 @@ documentation at <https://docs.ropensci.org/ibger/>.
 
 # AI usage disclosure
 
-Recent development of `ibger` — the expansion of the test suite,
+Recent development of `ibger`—the expansion of the test suite,
 documentation and vignettes, fixes made during rOpenSci review, and the
-drafting of this paper — was assisted by an LLM coding tool (Claude
+drafting of this paper—was assisted by an LLM coding tool (Claude
 Code, Anthropic). The package architecture and public API design are
 human decisions that predate this assistance. All generated code and
 text were reviewed by the authors; code was verified with the package's
@@ -186,8 +186,8 @@ rOpenSci submission.
 
 We thank Daniel Vartanian for early feedback that motivated the
 automatic chunking feature and for suggesting the submission of the
-package to rOpenSci; the rOpenSci editor Beatriz Milz and reviewers
-Allan Quadros and Diana García-Cortés for their careful review; and the
+package to rOpenSci, the rOpenSci editor Beatriz Milz and reviewers
+Allan Quadros and Diana García-Cortés for their careful review, and the
 IBGE for maintaining the public APIs on which this package relies.
 
 # References
