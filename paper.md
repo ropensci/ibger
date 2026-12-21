@@ -42,7 +42,7 @@ responsible for Brazil's official statistics, conducting the national
 demographic census and dozens of recurring demographic, economic, social
 and agricultural surveys. Their results are disseminated as *aggregate
 tables* through SIDRA (*Sistema IBGE de Recuperação Automática*) and
-exposed programmatically by the IBGE Aggregates API [@ibgeapi] — at the
+exposed programmatically by the IBGE Aggregates API [@ibgeapi] – at the
 time of writing, 9,278 tables from 70 surveys.
 
 `ibger` is an R [@rcore] package that provides a complete,
@@ -50,8 +50,8 @@ tidyverse-friendly [@tidyverse] interface to that API. Users can
 discover tables (`ibge_aggregates()`), inspect their variables,
 classifications and categories (`ibge_metadata()`), list available
 periods and localities, and retrieve data (`ibge_variables()`) for any
-combination of variables, periods, geographic levels — from the whole
-country down to its 5,570 municipalities — and classification
+combination of variables, periods, geographic levels—from the whole
+country down to its 5,570 municipalities—and classification
 categories. Every function returns a tidy tibble in long format, ready
 for analysis with standard tidyverse workflows. The package also covers
 the IBGE Metadata API (survey catalog and methodological documentation)
@@ -65,17 +65,17 @@ IBGE data underpin quantitative research about Brazil. The Demographic
 Census, conducted since 1872 and most recently in 2022, is the
 country's fundamental source of population counts and the sampling
 frame for household surveys; the IPCA consumer price index is the
-official inflation measure targeted by the Central Bank of Brazil;
-municipal GDP, the PNAD Contínua labor-force survey and the municipal
+official inflation measure targeted by the Central Bank of Brazil; and
+municipal GDP, the PNAD Contínua labor-force survey, and the municipal
 agricultural surveys (PAM, PPM) anchor studies in economics, demography,
-public health, agriculture and regional planning. SIDRA is the
+public health, agriculture, and regional planning. SIDRA is the
 canonical channel through which these aggregates reach the public, and
 reproducible research requires scripted, validated access to it rather
 than manual downloads from the website. `ibger` grew out of the
 production needs of Pernambuco's Strategic Monitoring Data Science
 Team, which builds R-based data solutions for monitoring state public
 policies [@medeiros2025], and is aimed at researchers, statistical
-agencies, journalists and analysts who need reliable, reproducible
+agencies, journalists, and analysts who need reliable, reproducible
 pipelines over Brazilian official statistics.
 
 # State of the field
