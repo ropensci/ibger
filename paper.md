@@ -86,7 +86,7 @@ constraints: a 20,000-value limit per request with no built-in
 work-around, metadata discovery via HTML scraping, no pre-flight
 validation, and positional string-coded parameters. `ibger` targets the
 modern Aggregates API v3, whose structured JSON metadata endpoints make
-a fundamentally different design possible (validation, size estimation
+a fundamentally different design possible (validation, size estimation,
 and automatic chunking, described below).
 
 `ibger` also complements a growing ecosystem of R packages for
@@ -105,12 +105,12 @@ legacy API.
 Three design decisions distinguish `ibger`. First, queries are
 **validated before any request is sent**: parameters are checked
 against cached table metadata, and invalid variables, periods,
-localities or categories produce immediate, informative errors listing
+localities, or categories produce immediate, informative errors listing
 the allowed values. Second, results are **transparently chunked**: the
 Aggregates API rejects large requests (empirically, above roughly
 50,000 values, although the documented limit is 100,000), so `ibger`
-estimates the result size in advance — variables × periods ×
-localities × categories — and automatically splits oversized queries
+estimates the result size in advance—variables × periods ×
+localities × categories—and automatically splits oversized queries
 into multiple requests, by periods and then by localities, combining
 them into a single tibble. A full extraction of table 1612 (municipal
 crop production: 8 variables × 6 years × 5,570 municipalities, about
@@ -129,7 +129,7 @@ fixtures, so its behaviour is verified offline.
 ## Example: mapping the 2022 Demographic Census
 
 The 2022 Census resident population of all 5,570 Brazilian
-municipalities (table 4709) is retrieved with a single call and joined
+municipalities (IBGE table 4709) is retrieved with a single call and joined
 to the official municipal geometries from `geobr` for mapping with
 `ggplot2` [@ggplot2]:
 
@@ -171,9 +171,9 @@ documentation at <https://docs.ropensci.org/ibger/>.
 
 # AI usage disclosure
 
-Recent development of `ibger` — the expansion of the test suite,
+Recent development of `ibger`—the expansion of the test suite,
 documentation and vignettes, fixes made during rOpenSci review, and the
-drafting of this paper — was assisted by an LLM coding tool (Claude
+drafting of this paper—was assisted by an LLM coding tool (Claude
 Code, Anthropic). The package architecture and public API design are
 human decisions that predate this assistance. All generated code and
 text were reviewed by the authors; code was verified with the package's
@@ -186,8 +186,8 @@ rOpenSci submission.
 
 We thank Daniel Vartanian for early feedback that motivated the
 automatic chunking feature and for suggesting the submission of the
-package to rOpenSci; the rOpenSci editor Beatriz Milz and reviewers
-Allan Quadros and Diana García-Cortés for their careful review; and the
+package to rOpenSci, the rOpenSci editor Beatriz Milz and reviewers
+Allan Quadros and Diana García-Cortés for their careful review, and the
 IBGE for maintaining the public APIs on which this package relies.
 
 # References
