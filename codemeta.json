@@ -55,6 +55,13 @@
       "familyName": "Bezerra",
       "email": "diogo.bezerra@ufpe.br",
       "@id": "https://orcid.org/0000-0002-1216-8674"
+    },
+    {
+      "@type": "Person",
+      "givenName": "Hortênsia",
+      "familyName": "Nunes Braz de Oliveira",
+      "email": "hortensia.nunes@condepefidem.pe.gov.br",
+      "@id": "https://orcid.org/0009-0002-3638-7211"
     }
   ],
   "maintainer": [
