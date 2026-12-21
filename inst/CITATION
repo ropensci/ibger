@@ -1,0 +1,19 @@
+bibentry(
+  bibtype = "Article",
+  header = "To cite ibger in publications, please use:",
+  title = "ibger: A tidyverse-friendly R client for the Brazilian Institute of Geography and Statistics (IBGE) Aggregates API",
+  author = c(
+    person("André", "Leite", comment = c(ORCID = "0000-0002-4718-9766")),
+    person("Marcos", "Wasiliew", comment = c(ORCID = "0009-0004-4694-3159")),
+    person("Hugo", "Vasconcelos", comment = c(ORCID = "0000-0001-6249-0920")),
+    person("Carlos", "Amorim", comment = c(ORCID = "0000-0001-6315-8305")),
+    person("Diogo", "Bezerra", comment = c(ORCID = "0000-0002-1216-8674"))
+  ),
+  journal = "Journal of Open Source Software",
+  year = 2026,
+  volume = 11,
+  number = 128,
+  pages = "11820",
+  doi = "10.21105/joss.11820",
+  url = "https://joss.theoj.org/papers/10.21105/joss.11820"
+)

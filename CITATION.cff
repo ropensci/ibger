@@ -1,0 +1,57 @@
+cff-version: "1.2.0"
+authors:
+- family-names: Leite
+  given-names: André
+  orcid: "https://orcid.org/0000-0002-4718-9766"
+- family-names: Wasiliew
+  given-names: Marcos
+  orcid: "https://orcid.org/0009-0004-4694-3159"
+- family-names: Vasconcelos
+  given-names: Hugo
+  orcid: "https://orcid.org/0000-0001-6249-0920"
+- family-names: Amorim
+  given-names: Carlos
+  orcid: "https://orcid.org/0000-0001-6315-8305"
+- family-names: Bezerra
+  given-names: Diogo
+  orcid: "https://orcid.org/0000-0002-1216-8674"
+contact:
+- family-names: Leite
+  given-names: André
+  orcid: "https://orcid.org/0000-0002-4718-9766"
+doi: 10.5281/zenodo.23367122
+message: If you use this software, please cite our article in the
+  Journal of Open Source Software.
+preferred-citation:
+  authors:
+  - family-names: Leite
+    given-names: André
+    orcid: "https://orcid.org/0000-0002-4718-9766"
+  - family-names: Wasiliew
+    given-names: Marcos
+    orcid: "https://orcid.org/0009-0004-4694-3159"
+  - family-names: Vasconcelos
+    given-names: Hugo
+    orcid: "https://orcid.org/0000-0001-6249-0920"
+  - family-names: Amorim
+    given-names: Carlos
+    orcid: "https://orcid.org/0000-0001-6315-8305"
+  - family-names: Bezerra
+    given-names: Diogo
+    orcid: "https://orcid.org/0000-0002-1216-8674"
+  date-published: 2026-12-21
+  doi: 10.21105/joss.11820
+  issn: 2475-9066
+  issue: 128
+  journal: Journal of Open Source Software
+  publisher:
+    name: Open Journals
+  start: 11820
+  title: "ibger: A tidyverse-friendly R client for the Brazilian
+    Institute of Geography and Statistics (IBGE) Aggregates API"
+  type: article
+  url: "https://joss.theoj.org/papers/10.21105/joss.11820"
+  volume: 11
+title: "ibger: A tidyverse-friendly R client for the Brazilian Institute
+  of Geography and Statistics (IBGE) Aggregates API"
+
